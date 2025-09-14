@@ -1,0 +1,85 @@
+Ejercicio 1 — Compuertas booleanas 3-entradas
+
+// archivo: compuertas.v
+module Compuertas(
+    input  wire iA,
+    input  wire iB,
+    input  wire iC,
+    output wire oAND,
+    output wire oNAND,
+    output wire oOR,
+    output wire oNOR,
+    output wire oXOR,
+    output wire oXNOR,
+    output wire oNOTA,
+    output wire oNOTB
+);
+
+// Definición de cada salida (1 bit)
+assign oAND  = iA & iB & iC;        // AND 3-input
+assign oNAND = ~(iA & iB & iC);     // NAND 3-input
+assign oOR   = iA | iB | iC;        // OR 3-input
+assign oNOR  = ~(iA | iB | iC);     // NOR 3-input
+assign oXOR  = iA ^ iB ^ iC;        // XOR (paridad impar)
+assign oXNOR = ~(iA ^ iB ^ iC);     // XNOR (paridad par)
+
+// NOT de cada entrada
+assign oNOTA = ~iA;
+assign oNOTB = ~iB;
+
+endmodule
+ 
+
+tabala de verdad 
+
+| iA | iB | iC | oAND | oNAND | oOR | oNOR | oXOR | oXNOR | oNOTA | oNOTB |
+| -: | -: | -: | ---: | ----: | --: | ---: | ---: | ----: | ----: | ----: |
+|  0 |  0 |  0 |    0 |     1 |   0 |    1 |    0 |     1 |     1 |     1 |
+|  0 |  0 |  1 |    0 |     1 |   1 |    0 |    1 |     0 |     1 |     1 |
+|  0 |  1 |  0 |    0 |     1 |   1 |    0 |    1 |     0 |     1 |     0 |
+|  0 |  1 |  1 |    0 |     1 |   1 |    0 |    0 |     1 |     1 |     0 |
+|  1 |  0 |  0 |    0 |     1 |   1 |    0 |    1 |     0 |     0 |     1 |
+|  1 |  0 |  1 |    0 |     1 |   1 |    0 |    0 |     1 |     0 |     1 |
+|  1 |  1 |  0 |    0 |     1 |   1 |    0 |    0 |     1 |     0 |     0 |
+|  1 |  1 |  1 |    1 |     0 |   1 |    0 |    1 |     0 |     0 |     0 |
+
+
+
+FPGA
+
+// archivo: top_compuertas.v  (ejemplo para usar en tu placa)
+module top_compuertas(
+    input  wire SW0, // iA
+    input  wire SW1, // iB
+    input  wire SW2, // iC
+    output wire LED0, // oAND
+    output wire LED1, // oNAND
+    output wire LED2, // oOR
+    output wire LED3, // oNOR
+    output wire LED4, // oXOR
+    output wire LED5, // oXNOR
+    output wire LED6, // oNOTA
+    output wire LED7  // oNOTB
+);
+
+wire oAND, oNAND, oOR, oNOR, oXOR, oXNOR, oNOTA, oNOTB;
+
+Compuertas u1 (
+  .iA(SW0), .iB(SW1), .iC(SW2),
+  .oAND(oAND), .oNAND(oNAND), .oOR(oOR), .oNOR(oNOR),
+  .oXOR(oXOR), .oXNOR(oXNOR), .oNOTA(oNOTA), .oNOTB(oNOTB)
+);
+
+// Mapeo a LEDs (ajusta según tu placa/pines)
+assign LED0 = oAND;
+assign LED1 = oNAND;
+assign LED2 = oOR;
+assign LED3 = oNOR;
+assign LED4 = oXOR;
+assign LED5 = oXNOR;
+assign LED6 = oNOTA;
+assign LED7 = oNOTB;
+
+endmodule
+
+    

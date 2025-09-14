@@ -1,0 +1,51 @@
+Ejercicio 5
+Descripción de circuito con 3 compuertas (AND, NOT, OR) en Verilog
+
+// Ejercicio 5: Circuito con AND, NOT y OR
+// Figura 1-3
+
+module ejercicio_uno(
+  input iA, iB, iC,   // Entradas
+  output oX, oY       // Salidas
+); 
+
+  wire e;  // Conexión interna entre compuertas
+
+  // Comp. AND: salida e = A·B
+  and g1(e, iA, iB);          
+
+  // Comp. NOT: salida oY = ¬C
+  not g2(oY, iC);             
+
+  // Comp. OR: salida oX = (A·B) + (¬C)
+  or g3(oX, e, oY);           
+
+endmodule
+
+Entradas: iA, iB, iC (3 señales de entrada).
+
+Salidas:
+
+oY = ¬C → negación de la entrada iC.
+
+oX = (A·B) + (¬C) → suma lógica entre el resultado de la AND y el resultado de la NOT.
+
+Alambre interno (wire e):
+
+Se usa para conectar la salida de la compuerta AND con una de las entradas de la compuerta OR.
+
+tabla de verdad 
+
+| iA | iB | iC | e = A·B | oY = ¬C | oX = (A·B) + (¬C) |
+| -- | -- | -- | ------- | ------- | ----------------- |
+| 0  | 0  | 0  | 0       | 1       | 1                 |
+| 0  | 0  | 1  | 0       | 0       | 0                 |
+| 0  | 1  | 0  | 0       | 1       | 1                 |
+| 0  | 1  | 1  | 0       | 0       | 0                 |
+| 1  | 0  | 0  | 0       | 1       | 1                 |
+| 1  | 0  | 1  | 0       | 0       | 0                 |
+| 1  | 1  | 0  | 1       | 1       | 1                 |
+| 1  | 1  | 1  | 1       | 0       | 1                 |
+
+pines (FPGA)
+

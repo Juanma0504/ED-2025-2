@@ -1,0 +1,59 @@
+Ejercicio 3 — Expresiones booleanas con 4 entradas
+
+// archivo: circuito_dos.v
+module circuito_dos(
+    input  wire iA,
+    input  wire iB,
+    input  wire iC,
+    input  wire iD,
+    output wire oX,
+    output wire oY
+);
+
+// x = A + BC + B'D
+assign oX = iA | (iB & iC) | (~iB & iD);
+
+// y = B'C + BC'D'
+assign oY = (~iB & iC) | (iB & ~iC & ~iD);
+
+endmodule
+
+tabla de verdad 
+| A | B | C | D | oX = A + BC + B'D | oY = B'C + BC'D' |
+| - | - | - | - | ----------------- | ---------------- |
+| 0 | 0 | 0 | 0 | 0                 | 0                |
+| 0 | 0 | 0 | 1 | 1                 | 0                |
+| 0 | 0 | 1 | 0 | 0                 | 1                |
+| 0 | 0 | 1 | 1 | 1                 | 1                |
+| 0 | 1 | 0 | 0 | 0                 | 0                |
+| 0 | 1 | 0 | 1 | 0                 | 0                |
+| 0 | 1 | 1 | 0 | 1                 | 1                |
+| 0 | 1 | 1 | 1 | 1                 | 0                |
+| 1 | 0 | 0 | 0 | 1                 | 0                |
+| 1 | 0 | 0 | 1 | 1                 | 0                |
+| 1 | 0 | 1 | 0 | 1                 | 1                |
+| 1 | 0 | 1 | 1 | 1                 | 1                |
+| 1 | 1 | 0 | 0 | 1                 | 0                |
+| 1 | 1 | 0 | 1 | 1                 | 0                |
+| 1 | 1 | 1 | 0 | 1                 | 1                |
+| 1 | 1 | 1 | 1 | 1                 | 0                |
+
+FPGA
+// archivo: top_circuito_dos.v
+module top_circuito_dos(
+    input  wire SW0, // A
+    input  wire SW1, // B
+    input  wire SW2, // C
+    input  wire SW3, // D
+    output wire LED0, // oX
+    output wire LED1  // oY
+);
+
+circuito_dos u1 (
+  .iA(SW0), .iB(SW1), .iC(SW2), .iD(SW3),
+  .oX(LED0), .oY(LED1)
+);
+
+endmodule
+
+

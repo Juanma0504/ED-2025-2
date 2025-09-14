@@ -1,0 +1,47 @@
+Ejercicio 2 — Expresión booleana usando operadores lógicos
+
+// archivo: circuito_uno.v
+module circuito_uno(
+    input  wire iA,
+    input  wire iB,
+    input  wire iC,
+    output wire oX,
+    output wire oY
+);
+
+assign oX = (iA & iB) | (~iC);  // (A · B) + ¬C
+assign oY = ~iC;                // ¬C
+
+endmodule
+
+tabal de verdad 
+
+| iA | iB | iC | (iA & iB) | \~iC | oX = (iA\&iB) + \~iC | oY = \~iC |
+| -- | -- | -- | --------- | ---- | -------------------- | --------- |
+| 0  | 0  | 0  | 0         | 1    | 1                    | 1         |
+| 0  | 0  | 1  | 0         | 0    | 0                    | 0         |
+| 0  | 1  | 0  | 0         | 1    | 1                    | 1         |
+| 0  | 1  | 1  | 0         | 0    | 0                    | 0         |
+| 1  | 0  | 0  | 0         | 1    | 1                    | 1         |
+| 1  | 0  | 1  | 0         | 0    | 0                    | 0         |
+| 1  | 1  | 0  | 1         | 1    | 1                    | 1         |
+| 1  | 1  | 1  | 1         | 0    | 1                    | 0         |
+
+
+FPGA
+
+// archivo: top_circuito_uno.v
+module top_circuito_uno(
+    input  wire SW0, // A
+    input  wire SW1, // B
+    input  wire SW2, // C
+    output wire LED0, // oX
+    output wire LED1  // oY
+);
+
+circuito_uno u1 (
+  .iA(SW0), .iB(SW1), .iC(SW2),
+  .oX(LED0), .oY(LED1)
+);
+
+endmodule

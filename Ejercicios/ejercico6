@@ -1,0 +1,50 @@
+Ejercicio 6
+Compuertas booleanas de tres entradas con descripción en operadores condicionales
+
+// Ejercicio 6: Compuertas usando operadores condicionales (? :)
+module Compuertas(
+  input iA, iB, iC,
+  output oW, oX, oY, oZ
+); 
+
+  // Comp. AND de 3 entradas
+  assign oW = ((iA==1'b1) && (iB==1'b1) && (iC==1'b1)) ? 1'b1 : 1'b0;	
+
+  // Comp. OR de 3 entradas
+  assign oX = ((iA==1'b0) && (iB==1'b0) && (iC==1'b0)) ? 1'b0 : 1'b1;
+
+  // Comp. NOT (solo de A)
+  assign oY = (iA==1'b0) ? 1'b1 : 1'b0; 
+
+  // Comp. XOR de 2 entradas (A y B)
+  assign oZ = ((iA==1'b0) && (iB==1'b1)) ? 1'b1 : 
+              (((iA==1'b1) && (iB==1'b0)) ? 1'b1 : 1'b0); 
+
+endmodule
+
+tabla de verdad 
+
+| iA | iB | iC | oW (AND) | oX (OR) | oY (¬A) | oZ (A⊕B) |
+| -- | -- | -- | -------- | ------- | ------- | -------- |
+| 0  | 0  | 0  | 0        | 0       | 1       | 0        |
+| 0  | 0  | 1  | 0        | 1       | 1       | 0        |
+| 0  | 1  | 0  | 0        | 1       | 1       | 1        |
+| 0  | 1  | 1  | 0        | 1       | 1       | 1        |
+| 1  | 0  | 0  | 0        | 1       | 0       | 1        |
+| 1  | 0  | 1  | 0        | 1       | 0       | 1        |
+| 1  | 1  | 0  | 0        | 1       | 0       | 0        |
+| 1  | 1  | 1  | 1        | 1       | 0       | 0        |
+
+
+pines (FPGA)
+
+| Señal | FPGA     | Dispositivo | Pin físico (Cyclone V) |
+| ----- | -------- | ----------- | ---------------------- |
+| iA    | SW\[0]   | Switch      | PIN\_A8                |
+| iB    | SW\[1]   | Switch      | PIN\_B8                |
+| iC    | SW\[2]   | Switch      | PIN\_A9                |
+| oW    | LEDR\[0] | LED         | PIN\_AA2               |
+| oX    | LEDR\[1] | LED         | PIN\_AB2               |
+| oY    | LEDR\[2] | LED         | PIN\_W2                |
+| oZ    | LEDR\[3] | LED         | PIN\_Y2                |
+

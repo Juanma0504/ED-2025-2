@@ -1,0 +1,93 @@
+Ejercicio 7
+Compuertas booleanas básicas de tres entradas con primitivas definidas por el usuario
+
+// Ejercicio 7: Compuertas definidas por el usuario (UDP)
+
+module Compuertas(
+  output oW, oX, oY, oZ,   // Salidas
+  input  iA, iB, iC        // Entradas
+); 
+
+  // Instanciación de las compuertas definidas por el usuario
+  MiAND   g1(oW, iA, iB, iC);    // AND de 3 entradas
+  MiOR    g2(oX, iA, iB, iC);    // OR de 3 entradas
+  MiNOT   g3(oY, iB);            // NOT de una sola entrada
+  MiOREX  g4(oZ, iA, iB, iC);    // XOR de 3 entradas
+
+endmodule
+
+
+// ---------------------------
+// Definición de primitivas
+// ---------------------------
+
+// XOR de 3 entradas
+primitive MiOREX(X, A, B, C); 
+  output X; 
+  input A, B, C; 
+  table 
+    // A B C : X
+       0 0 0 : 0;
+       0 0 1 : 1;
+       0 1 0 : 1;
+       0 1 1 : 0;
+       1 0 0 : 1;
+       1 0 1 : 0;
+       1 1 0 : 0;
+       1 1 1 : 1;
+  endtable 
+endprimitive 
+
+// AND de 3 entradas
+primitive MiAND(X, A, B, C); 
+  output X; 
+  input A, B, C; 
+  table
+       0 0 0 : 0;
+       0 0 1 : 0;
+       0 1 0 : 0;
+       0 1 1 : 0;
+       1 0 0 : 0;
+       1 0 1 : 0;
+       1 1 0 : 0;
+       1 1 1 : 1;
+  endtable 
+endprimitive 
+
+// OR de 3 entradas
+primitive MiOR(X, A, B, C); 
+  output X; 
+  input A, B, C; 
+  table
+       0 0 0 : 0;
+       0 0 1 : 1;
+       0 1 0 : 1;
+       0 1 1 : 1;
+       1 0 0 : 1;
+       1 0 1 : 1;
+       1 1 0 : 1;
+       1 1 1 : 1;
+  endtable 
+endprimitive 
+
+// NOT de 1 entrada
+primitive MiNOT(X, A); 
+  output X; 
+  input A; 
+  table
+       0 : 1;
+       1 : 0;
+  endtable 
+endprimitive
+
+pines (FPGA)
+
+| Señal | FPGA     | Dispositivo | Pin físico (Cyclone V) |
+| ----- | -------- | ----------- | ---------------------- |
+| iA    | SW\[3]   | Switch      | PIN\_AA9               |
+| iB    | SW\[4]   | Switch      | PIN\_AB8               |
+| iC    | SW\[5]   | Switch      | PIN\_AA8               |
+| oW    | LEDR\[4] | LED         | PIN\_Y3                |
+| oX    | LEDR\[5] | LED         | PIN\_AA3               |
+| oY    | LEDR\[6] | LED         | PIN\_AB3               |
+| oZ    | LEDR\[7] | LED         | PIN\_W3                |

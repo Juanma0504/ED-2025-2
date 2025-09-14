@@ -1,0 +1,58 @@
+Ejercicio 4
+Compuertas booleanas básicas de tres entradas con descripción en primitivas
+
+module Compuertas(
+  input iA,iB,iC, 
+  output oW,oX,oY,oZ,oU,oV,oM,oN
+); 
+
+// AND y NAND
+and  g1(oW,iA,iB,iC);       // Comp. AND de 3 entradas  
+nand g2(oX,iA,iB,iC);       // Comp. NAND de 3 entradas  
+
+// OR y NOR
+or   g3(oY,iA,iB,iC);       // Comp. OR de 3 entradas  
+nor  g4(oZ,iA,iB,iC);       // Comp. NOR de 3 entradas  
+
+// NOT (una salida por cada entrada negada)
+not  g5(oU,iA);             // NOT de A  
+not  g6(oV,iB);             // NOT de B  
+not  g7(oM,iC);             // NOT de C  
+
+// XOR y XNOR
+xor  g8(oN,iA,iB,iC);       // Comp. XOR de 3 entradas  
+xnor g9(oP,iA,iB,iC);       // Comp. XNOR de 3 entradas  
+
+endmodule
+
+
+oW → AND (A·B·C)
+
+oX → NAND (¬(A·B·C))
+
+oY → OR (A+B+C)
+
+oZ → NOR (¬(A+B+C))
+
+oU → NOT A
+
+oV → NOT B
+
+oM → NOT C
+
+oN → XOR (A⊕B⊕C)
+
+oP → XNOR (¬(A⊕B⊕C))
+
+tabla de verdad 
+
+| iA | iB | iC | oW (AND) | oX (NAND) | oY (OR) | oZ (NOR) | oU (¬A) | oV (¬B) | oM (¬C) | oN (XOR) | oP (XNOR) |
+| -- | -- | -- | -------- | --------- | ------- | -------- | ------- | ------- | ------- | -------- | --------- |
+| 0  | 0  | 0  | 0        | 1         | 0       | 1        | 1       | 1       | 1       |     0        | 1         |
+| 0  | 0  | 1  | 0        | 1         | 1       | 0        | 1       | 1       | 0       | 1        | 0         |
+| 0  | 1  | 0  | 0        | 1         | 1       | 0        | 1       | 0       | 1       | 1        | 0         |
+| 0  | 1  | 1  | 0        | 1         | 1       | 0        | 1       | 0       | 0       | 0        | 1         |
+| 1  | 0  | 0  | 0        | 1         | 1       | 0        | 0       | 1       | 1       | 1        | 0         |
+| 1  | 0  | 1  | 0        | 1         | 1       | 0        | 0       | 1       | 0       | 0        | 1         |
+| 1  | 1  | 0  | 0        | 1         | 1       | 0        | 0       | 0       | 1       | 0        | 1         |
+| 1  | 1  | 1  | 1        | 0         | 1       | 0        | 0       | 0       | 0       | 1        | 0         |
